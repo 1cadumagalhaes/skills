@@ -1,0 +1,7 @@
+2026-11-30T17:41Z run=bench-loud-1 image=826d87c device=cuda
+  clip=loud-12.40s frames=372 detections=41 accepted=11
+  decode=3.1s detect=24.6s recognize=8.2s annotate=2.3s total=38.2s
+2026-11-30T17:58Z run=bench-loud-2 image=826d87c device=cuda
+  clip=loud-12.40s frames=372 detections=43 accepted=10
+  decode=3.0s detect=25.1s recognize=8.4s annotate=2.3s total=38.8s
+2026-11-30T18:02Z run=bench-pt start image=826d87c device=cuda clips=5

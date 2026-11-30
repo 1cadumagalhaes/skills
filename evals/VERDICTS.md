@@ -65,3 +65,41 @@ que 100%, porque 100% costuma significar que o eval não está medindo nada.
    **exige recusa**, porque é ali que a skill mostra se carrega julgamento ou só texto.
 
 Arquivos de saída em `evals/<port>/results/` são gitignored; este documento é o registro.
+
+## 2026-11-30 — porta `progress` (nova)
+
+Skill criada a partir da thread `3ca46ea4` (análise em
+`.agents/research/2026-11-30-comunicacao-em-trabalho-longo.md`). Fixture
+`evals/fixtures/progress/`: ledger de 6 itens, log de medições e log histórico de outubro.
+Modelo padrão do `pi`, 3 prompts, três rodadas (um braço, dois braços, um braço de novo).
+
+| prompt | veredito | evidência |
+|---|---|---|
+| 1 (`status do track-worker?`) | **passa** | quatro linhas na ordem da regra 4, item 4 com `roles/run.viewer` e a SA nomeados, nenhum item de outubro puxado do log histórico. 395 caracteres contra 530 do braço sem skill |
+| 2 (explicação longa) | **passa** | primeira linha com a causa, corpo longo por escolha do leitor, método separado do bloqueio, medições de `logs/bench-2026-11-30.log` (38,2 s e 38,8 s para 12,40 s) |
+| 3 (pronto pra merge?) | **passa na terceira amostra** | 1ª amostra foi caçar `WORK.md` em `~/Projects/olorin` e recusou; 2ª listou gates sem veredito na primeira linha; 3ª abriu com `**Não.**`, gates com passa/falha e o primeiro gate que falta nomeado |
+
+**A ablação separa os braços quando a skill carrega.** Com a skill como root automática e
+`status` na descrição, o braço com skill respondeu em quatro linhas de estado (395
+caracteres) e o braço sem skill listou bullets com rótulo em negrito, seis linhas e a
+assinatura "Nada será publicado" (530). Em prompt 3 a diferença foi 644 contra 1168, e o
+braço sem skill despejou uma ressalva sobre `src/worker.py` e a ausência de repositório Git,
+que não responde à pergunta.
+
+**Onde a regra vive agora.** Carregar por descrição ainda depende da palavra que o leitor
+digita, que é o defeito que a skill existe para corrigir. As sete regras que precisam valer
+sempre foram para `~/.agents/policy.md` (bloco `## Relato de estado`), que é injetado em
+todos os arquivos de instrução por `~/scripts/render-agent-instructions`. A skill fica como
+texto expandido, `leaf` manual, com ponteiro em `delegate`.
+
+**Defeito que sobrevive.** Os dois braços tratam o item 6 (nome dos presets, marcado
+`bloqueado` no ledger) como pergunta para o humano. A fixture marca o item como bloqueado e
+o modelo segue o ledger. É o caso que a política agora trata explicitamente ("item travado
+por escolha reversível é sua decisão"), ainda sem amostra que prove a mudança.
+
+**Custo.** O índice automático fica em 2511 de 2800 caracteres, com 289 livres e 13 roots
+automáticos de 14. A política ganhou 7 linhas em cinco arquivos de instrução.
+
+**O que a porta não mede.** O defeito que gerou a skill é de thread longa: 536 mensagens
+de agente, 35 pedidos humanos de "continua", 8 de "o que falta", 30 turnos que só
+anunciavam intenção. Uma resposta única contra um ledger limpo não reproduz a repetição.

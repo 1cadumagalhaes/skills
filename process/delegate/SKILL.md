@@ -41,6 +41,10 @@ For every `delegate_task` call and Pi subagent:
 5. Name the risk that could bite: a migration, personal data, a wire contract, a rollback path. `Additive, no rollback needed` is a valid answer; silence is not.
 6. Cite only files you opened in this session. A path you did not read is a guess the child will trust.
 
+Report the state you hand back per ~/.agents/skills/progress/ before answering: the answer
+in the first line, four lines of state, and a blocker only when the human is the reason it
+cannot move.
+
 ## Harness mechanics
 
 Precedence, in this order, every time work is handed off: **T3 `delegate_task`**, then the **harness's native subagent**, then do it yourself only when neither exists. Name the T3 call and point here for the rest; never repeat this table inside another skill.
