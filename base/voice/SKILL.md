@@ -1,8 +1,9 @@
 ---
 name: voice
-description: "Cadu's writing voice, measured on his corpus: open by lived experience, eu first person, zero em-dashes. Use when writing, judging, or briefing prose in his name."
+description: "Cadu's writing voice, measured on his corpus: anchor rule, three register formulas, contamination list, measured tics, and the draft checklist."
 cluster: base
 tier: root
+disable-model-invocation: true
 ---
 
 # Cadu's writing voice

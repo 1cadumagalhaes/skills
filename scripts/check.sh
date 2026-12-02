@@ -73,7 +73,7 @@ FORBIDDEN = (
 MANUAL_ROOTS = {
     "motion-build", "pr", "retro", "research", "prototype",
     "tdd", "grilling", "wizard", "agent-docs", "unslop", "commit",
-    "frontend-dashboard-charts",
+    "frontend-dashboard-charts", "voice",
 }
 MAX_AUTO_ROOTS = 14
 MAX_INDEX = 2800
