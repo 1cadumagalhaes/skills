@@ -12,7 +12,7 @@ hand).
 
 | cluster | purpose |
 |---|---|
-| `base/` | repo defaults: reading order, scope, verification bar, commits |
+| `base/` | repo defaults plus Cadu's writing voice: reading order, scope, verification bar, commits |
 | `engineering/` | backend, data, infra, security, python, debugging, audits |
 | `frontend/` | component build, browser verification, dashboards, taste, platform docs |
 | `motion/` | animation build, sequencing, review, performance |
