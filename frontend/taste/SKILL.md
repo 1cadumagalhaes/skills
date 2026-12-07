@@ -53,7 +53,7 @@ rules for their insides. Deal the product's app style once, in its own folder, w
 and type kept:
 
 ```bash
-node <skill>/scripts/draw.mjs --app --kind <kind> --brief "<the product>" --keep palette,type --out .taste-skill/app
+node <skill>/scripts/draw.mjs --app --kind <kind> --brief "<the product>" [--brand <hex>] --keep palette,type --out .taste-skill/app
 ```
 
 and build every fragment the page shows (the hero's live screen, a feature's crop, a chart) as a real
@@ -101,7 +101,7 @@ These hold on every build, whatever the direction. `inspect.mjs` measures them.
 | **No thin rules.** No hairline dividers, no 1px outlined boxes, no grid lines, crosshairs or crop marks. | Space. A step in background tone. A change of scale. A filled shape. |
 | **No gradients.** Not as backgrounds, not on buttons, not in text. | Flat colour, or a real photograph. A neutral scrim under text on a photo is the one exception. |
 | **No shadows on things at rest.** No glows. | A tone step between surfaces. Shadows only on what truly floats: a menu, a dialog. |
-| **No assistant palette.** No yellow-cream ground with terracotta or rust; no violet or indigo. | The dealt palette. |
+| **No assistant palette.** No yellow-cream ground with terracotta or rust; no violet or indigo, as a default nobody chose. A colour the project already owns (a `--primary` token, its logo, a brand sheet) is the brand's, and it is kept: on an app draw pass `--brand <hex>`, which puts it on the style's hue and prints the inspector's allowance; on a page, `--keep palette` and `--allow palette-purple`. Say it in the report. | The dealt palette. Violet or indigo that no project token declares is still a FAIL: the difference is not the hue, it is who chose it. |
 | **No tiny uppercase letter-spaced labels.** | Sentence case at a readable size. |
 | **No icon-topped feature cards, no rows of identical cards.** | The dealt section blueprint. |
 | **No glass.** No backdrop blur panels, no floating pill navigation. | A plain bar: wordmark, a few links, one action. |

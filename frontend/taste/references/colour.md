@@ -138,4 +138,7 @@ about 15%), from a deep green, brown or oxblood ink, from photographs, or from a
 
 If the brand itself owns one of the banned colours, it is the brand's and you keep it: use
 `--keep palette`, pass `--allow palette-purple` (or the relevant rule) to the inspector, and note it in
-the report.
+the report. The difference the check must not blur is **declared, or default**: a colour in the project's
+own tokens, or in its mark, was chosen; a violet the draw or the model brought along was not. Only the
+first is a brand colour, and it keeps its role: on an app screen the style's hue (the main data element
+and at most one control), never the chrome.

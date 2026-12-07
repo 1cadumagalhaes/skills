@@ -1,7 +1,10 @@
 // tasteskill / draw --app — deal a style for an app screen (dashboard, admin, settings, inbox).
 //
 //   node draw.mjs --app --kind <kind> --brief "one line" [--screens overview,list,detail,settings]
-//                 [--theme light|dark] [--keep palette,type] [--options 3] [--style <id>] [--seed N]
+//                 [--theme light|dark] [--keep palette,type] [--brand <hex>] [--options 3] [--style <id>] [--seed N]
+//
+// --brand is the colour the project already owns (its --primary token, its mark). A declared colour is not the
+// generator's default, so it takes the style's hue instead of being discarded: see references/app-screens.md §2.3.
 //   node draw.mjs --show                      reprint the saved sheet
 //   node draw.mjs --redraw style|shell|screen:<name>
 //   node draw.mjs --app --list kinds|styles|screens
@@ -15,6 +18,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomInt } from 'node:crypto';
 import { homedir } from 'node:os';
+import { colourFamily, hexToHsl } from './rules.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const LIB = JSON.parse(readFileSync(join(HERE, '..', '..', 'library', 'app.json'), 'utf8'));
@@ -23,6 +27,21 @@ const opt = (name, def) => { const i = argv.indexOf('--' + name); if (i === -1) 
 const list = (v) => (typeof v === 'string' ? v.split(',').map((s) => s.trim()).filter(Boolean) : []);
 const outDir = resolve(String(opt('out', '.taste-skill')));
 const sheetPath = join(outDir, 'direction.json');
+// A colour the project already owns is the brand's, not a default of the generator's (SKILL.md, house rules): it is
+// kept, takes the style's hue, and the sheet prints the inspector's allowance for it.
+const brandArg = (() => {
+  const v = opt('brand'); if (v === undefined) return null;
+  const m = String(v).trim().replace(/^#/, '');
+  if (!/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(m)) { console.error('--brand takes the hex colour the project declares, e.g. --brand "#4700d1" (its --primary token or its mark).'); process.exit(2); }
+  return '#' + (m.length === 3 ? m.split('').map((c) => c + c).join('') : m).toLowerCase();
+})();
+// The hue a style puts colour in (references/app-screens.md §2.3, "Its face"): its accent when that is a hue,
+// otherwise the first chart entry that is one — achromatic-ledger's accent is ink and its hue is #1d5fbf.
+const isHue = (hex) => /^#[0-9a-f]{6}$/i.test(hex || '') && hexToHsl(hex).s >= 0.12;
+const styleHue = (st) => (isHue(st.tokens.accent) ? st.tokens.accent : (st.tokens.chart || []).find(isHue) || null);
+// The inspector's allowance for a declared brand colour: only the rule its own family trips, and only for the sheet
+// it was declared on (a reprint reads it back from the saved sheet, not from this run's arguments).
+const allowFor = (hex) => { const f = hex ? colourFamily(hexToHsl(hex)) : null; return f === 'ai-purple' ? ' --allow palette-purple' : f === 'terracotta' ? ' --allow palette-terracotta' : ''; };
 
 const KINDS = Object.keys(LIB.kinds);
 // signature patterns are elements of one kind of product (a power flow, a sell-out strip), not whole screens
@@ -103,7 +122,7 @@ if (opt('redraw') && saved?.kind === 'app') {
   const screens = list(opt('screens')).length ? list(opt('screens')) : (LIB.kinds[kind].screens || ['overview']);
   const bad = screens.filter((x) => !SCREENS.includes(x));
   if (bad.length) { console.error(`Unknown screen(s): ${bad.join(', ')}. One of: ${SCREENS.join(', ')}`); process.exit(2); }
-  const input = { kind, brief: typeof opt('brief') === 'string' ? opt('brief') : '', theme: ['light', 'dark'].includes(opt('theme')) ? opt('theme') : null, screens, keep: list(opt('keep')), style: typeof opt('style') === 'string' ? opt('style') : null };
+  const input = { kind, brief: typeof opt('brief') === 'string' ? opt('brief') : '', theme: ['light', 'dark'].includes(opt('theme')) ? opt('theme') : null, screens, keep: list(opt('keep')), brand: brandArg, style: typeof opt('style') === 'string' ? opt('style') : null };
   if (opt('options')) {
     const n = Math.max(2, Math.min(5, Number(opt('options')) || 3)); const pool = stylePool(input); const out = [];
     let rest = pool.filter((s) => !recentStyles.includes(s.id)); if (rest.length < n) rest = pool;
@@ -131,7 +150,14 @@ function fontLink(f) {
   return `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?${fams.join('&')}&display=swap" rel="stylesheet">`;
 }
 function render(s) {
-  const st = s.style, t = st.tokens, o = []; const p = (x = '') => o.push(x);
+  const st = s.style, o = []; const p = (x = '') => o.push(x);
+  // a declared brand colour replaces the style's hue and nothing else: its ground, chrome and primary still stand
+  const brand = s.input.brand || null, brandHue = brand ? styleHue(st) : null, brandAllow = allowFor(brand);
+  const t = !brandHue ? st.tokens : {
+    ...st.tokens,
+    ...(st.tokens.accent === brandHue ? { accent: brand } : {}),
+    chart: (st.tokens.chart || []).map((c) => (c === brandHue ? brand : c)),
+  };
   p(`# APP SHEET — ${st.name}`);
   p(`seed ${s.seed} · drawn ${s.at.slice(0, 10)}${s.redraws ? ` · redraws: ${s.redraws}` : ''} · kind ${s.input.kind} · ${st.theme}`);
   if (s.input.brief) p(`Brief: ${s.input.brief}`);
@@ -160,8 +186,8 @@ function render(s) {
     p();
   }
   const f = t.font || {};
-  if (!s.input.keep.includes('palette')) {
-    p('## 2. Tokens'); p('```css'); p(':root {');
+  const tokens = () => {
+    p('```css'); p(':root {');
     for (const [k, v] of Object.entries(t)) {
       if (k === 'font' || k === 'density') continue;
       if (typeof v === 'string') p(`  --${kebab(k)}: ${v};`);
@@ -172,9 +198,21 @@ function render(s) {
     }
     if (f.sizes) for (const [n, v] of Object.entries(f.sizes)) p(`  --fs-${n}: ${v}px;`);
     p('}'); p('```');
-    p(`Density: ${t.density}. One gap value, horizontally and vertically. ${t.shadow ? 'The shadow belongs to this dark style\'s cards only; nothing else casts one.' : 'No shadow on anything at rest.'}`);
+  };
+  const density = `Density: ${t.density}. One gap value, horizontally and vertically. ${t.shadow ? 'The shadow belongs to this dark style\'s cards only; nothing else casts one.' : 'No shadow on anything at rest.'}`;
+  if (brand) {
+    p('## 2. Tokens — the brand\'s own hue');
+    p(`The project declares **${brand}**: a colour the project owns, not a default of the generator's. It takes this style's hue` + (brandHue ? ` (\`${brandHue}\`)` : '') + ' wherever the sheet names one — the accent where the style puts the full hue, the chart entry that carries the main series, and the selected state or 2px tab underline that goes with it.');
+    p('Everything else stands as dealt: the ground, the surfaces, the chrome greys, the near-black primary, the status pills, the radii');
+    p('and the sizes. Keep it to the budget above — colour on the data and at most one control, never in the chrome.');
+    if (t.accentSoft || t.accentTrack || t.accentInk) p('`--accent-soft`, `--accent-track` and `--accent-ink` are that hue\'s tints: derive them from the brand (94% and 88% toward `--surface`, about 70% toward black for the ink), not from the dealt values.');
+    tokens(); p(density);
+    p('Then check with the brand\'s own colour allowed, and say why in the report:');
+    p('```bash'); p(`node <skill>/scripts/inspect.mjs <page> --app${brandAllow}`); p('```');
     p();
-  } else { p('## 2. Tokens'); p('Kept from the brand: map its colours onto this style\'s roles (ground, surface, raised, border, rule, control, text, muted, accent, status pills, chart) and keep its proportions: ' + (st.colourBudget || 'colour on data and status only') + '. Take the sizes, radii, row and control heights from the style as they are.'); p(); }
+  } else if (!s.input.keep.includes('palette')) {
+    p('## 2. Tokens'); tokens(); p(density); p();
+  } else { p('## 2. Tokens'); p('Kept from the brand: map its colours onto this style\'s roles (ground, surface, raised, border, rule, control, text, muted, accent, status pills, chart) and keep its proportions: ' + (st.colourBudget || 'colour on data and status only') + '. The accent and the chart entry that carry the hue are the brand\'s; the greys, radii, row and control heights and sizes below are the style\'s, as they are.'); tokens(); p(); }
   if (!s.input.keep.includes('type') && f.family) {
     p(`## 3. Type — ${f.family}`);
     p('```html'); p(fontLink(f)); p('```');

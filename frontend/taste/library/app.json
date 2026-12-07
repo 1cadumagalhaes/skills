@@ -119,7 +119,7 @@
         "report"
       ],
       "idea": "The app chrome is one tinted L-shaped frame; the work sits on a white sheet with a hairline edge and soft corners, so depth comes from a single tone step and no shadow.",
-      "colourBudget": "under 3%; the brand shrinks to the logo and a 2px tab underline, the data carries the chroma",
+      "colourBudget": "under 3%; the brand survives as the data's chroma and a 2px tab underline, not as chrome",
       "tokens": {
         "ground": "#f9fbfc",
         "surface": "#ffffff",
@@ -193,7 +193,7 @@
       "signature": "One tinted frame holds the sidebar and the 48px top bar with no rule between them; the page is a white sheet inset 8px from the window's right and bottom edges, with a 1px edge, 16px corners and no shadow. The active tab is a 2px underline in ink or the accent; everything else in the chrome is grey.",
       "identity": [
         "The frame tinted from the product's colour in place of #f9fbfc: one low-chroma step of its hue (a green-grey for a climate or farm tool, a blue-grey for an observability tool, a stone for a print shop). The sheet stays white.",
-        "The brand's own hue from the brief as --chart-1 in place of the dealt teal, on the main series and the one selected state, at 3:1 or more on white, never violet or indigo.",
+        "The brand's own hue from the brief as --chart-1 in place of the dealt teal, on the main series and the one selected state, at 3:1 or more on white.",
         "IBM Plex Mono for IDs, keys and the figures in tables (one job): its figures have their own drawing, and a developer reads them as the product's."
       ],
       "avoid": [
@@ -297,7 +297,7 @@
       ],
       "signature": "The full hue goes only on small marks: the one filled-button style, the data series and the active nav icon. Its 50-200 tints carry every area: the active nav row (tint fill with the dark ink of the hue), the plan or trial card, badges and progress tracks. The primary action may instead be near-black, as on the study's newsletter home.",
       "identity": [
-        "The ladder built from the brand's own hue (its logo, the brief's object) in place of the dealt raspberry: the full hue on small marks, its pale tints on areas, never violet or indigo.",
+        "The ladder built from the brand's own hue (its logo, the brief's object) in place of the dealt raspberry: the full hue on small marks, its pale tints on areas.",
         "The product's objects in the lead block: the newsletter's latest issue as its cover, the shop's products as 40px thumbnails, the course's lessons with their own art.",
         "A ground one level toward the hue's palest tint (#fbf7f8 for the raspberry) in place of #f9fafb, so the page and the tints read as one family."
       ],
@@ -305,10 +305,9 @@
         "the full hue on large areas",
         "a second accent family (four families on one screen was flagged in the study)",
         "a gradient on the trial chip or upgrade button",
-        "a left accent bar on the active nav row on top of the tint (seen once in 23 screens)",
-        "violet or indigo"
+        "a left accent bar on the active nav row on top of the tint (seen once in 23 screens)"
       ],
-      "notes": "All three studied screens of this kind used violet, purple or pink as the one hue. The move does not depend on the hue, so the house's violet and indigo ban holds and the library deals a raspberry instead."
+      "notes": "All three studied screens of this kind used violet, purple or pink as the one hue. The move does not depend on the hue: the library deals a raspberry as this style's default, and a product that declares its own hue keeps it in that slot."
     },
     {
       "id": "editorial-greeting",
@@ -687,7 +686,7 @@
       "signature": "Every selection (tab, toggle, range, nav item) is a 1px accent line exactly as wide as its label, placed on the nearest existing edge; numbers stay white or grey and carry their sign in the text ('+$24,000,000').",
       "identity": [
         "Every figure in a monospace as the style's decision (IBM Plex Mono or JetBrains Mono for each price, count and time, digits that stack), with the text in Public Sans. Lint and the inspector flag mono; give the reason in the report.",
-        "The one accent line from the product's world in place of the dealt blue (the exchange's or the team's hue): still the only selection mark, never violet or indigo.",
+        "The one accent line from the product's world in place of the dealt blue (the exchange's or the team's hue): still the only selection mark.",
         "A signature of the market or the system as the lead: an order book's depth as two mirrored bar lists, an incident as a minute-by-minute strip, a region map with the list beside it."
       ],
       "avoid": [

@@ -232,7 +232,7 @@ Three more lines, each tested:
 
 ```bash
 node <skill>/scripts/draw.mjs --app --kind <kind> --brief "<one line about the product>" \
-  --screens <screens> [--theme light|dark] [--keep palette,type] --options 3
+  --screens <screens> [--theme light|dark] [--keep palette,type] [--brand <hex>] --options 3
 ```
 
 This deals up to three styles from `library/app.json` (fewer when only two suit the kind and the
@@ -263,6 +263,14 @@ Keep the style's one move intact and take every other value from the defaults in
 (`--redraw style | shell | screen:<name>`) only for a reason you can state: it contradicts the brand,
 or the product is used in a way the style does not suit. With an existing brand, pass
 `--keep palette,type`, map its colours onto the roles in §9 and keep the style's colour budget.
+
+**A product with one declared hue.** When the project's own tokens or its mark already fix a colour (a
+`--primary`, a logo file, a brand sheet), pass it: `--brand <hex>`. That colour is the brand's, not a
+default of the generator's, so it is kept and takes the style's hue: the accent where the style puts
+the full hue, the chart entry that carries the main series, the one selected state, instead of shrinking
+to the wordmark (SKILL.md, house rules; §9.2). The sheet prints the inspector's allowance for it
+(`--allow palette-purple`), and the direction sheet records it, so a brand that survived and a violet
+nobody declared are told apart by the record, not by taste.
 
 **Then choose its face, before any markup.** The sheet's "Its face" list gives two or three ways this
 style takes a face from the brief, and "Signature elements" lists the library's elements whose words
@@ -314,7 +322,9 @@ stacked with the gutter counts as one block (`ragged-row`); a blank band inside 
 or over 64px before a new section's heading (`panel-void`); icons in tinted squares; numeric alignment and tabular figures; chart hues; colour
 share, and a screen with charts but no hue on its data (`no-data-hue`); placeholder data; text under
 11px; and the page rules that still hold (contrast, gradients, the banned palettes, emoji). Fix every
-`FAIL`. Treat each `WARN` as wrong unless you can defend it to a designer in one sentence.
+`FAIL`. Treat each `WARN` as wrong unless you can defend it to a designer in one sentence. A declared
+brand hue trips `palette-purple` by design: the fix is the allowance the sheet printed
+(`--allow palette-purple`), with the reason in the report, never the removal of the product's colour.
 
 Then look at the screenshots, every width, and answer these in writing. This is the critique for an
 app screen: the caps in `critique.md` for pictures, motion and the page's live element are page rules
@@ -1153,7 +1163,7 @@ Still banned, as on pages, and checked:
 | Left-aligned numbers, proportional figures in columns | Right-aligned tabular figures |
 | A hero header, a greeting with an emoji, an illustrated welcome banner | A noun title at 24px |
 | Pagination under a five-row overview list | Capped rows, "View all", the total |
-| Violet and indigo accents; cream with terracotta | The dealt style's palette |
+| Violet and indigo accents as a default; cream with terracotta | The dealt style's palette, or the product's own hue where it is declared (§2.3): `--brand <hex>` |
 | A landing-page title (over 32px) or a figure at 48px or more | An 18-32px title; figures at 16-40px |
 | Icons in boxes repeated down a list or on top of every peer card, tinted or neutral | One plain 16px icon where it helps, or none |
 | Every row a different hue, a "left" amount in green on every budget row | Grey for what is fine; colour only on the rows at risk or over |
@@ -1161,7 +1171,9 @@ Still banned, as on pages, and checked:
 
 **On violet and indigo.** 10 of the 23 studied screens use violet or indigo, always as a data hue or a
 single control. The ban is the owner's taste, not a finding of the study: the library deals other
-hues for the styles that came from those screens, and the inspector's palette check stays on.
+hues for the styles that came from those screens, and the inspector's palette check stays on. It holds
+against the generator's default, never against the product's own colour: those 10 screens are violet
+because their product is, and a declared brand hue takes the style's hue with `--brand <hex>` (§2.3).
 
 ## 14. Tells of generated dashboards
 

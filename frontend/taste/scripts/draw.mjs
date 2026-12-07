@@ -9,6 +9,7 @@
 //                 [--tone quiet|bold|warm|technical|playful|luxury|editorial]
 //                 [--have photography,product-photo,product-ui,illustration,video]   assets you really have
 //                 [--keep palette,type]        the brand already fixes these; draw the rest
+//                 [--brand <hex>]              on --app: the colour the project owns, kept on the style's hue
 //                 [--avoid id,id] [--seed N] [--out DIR]
 //                 [--options 3]                show three dealt directions to choose from, write nothing
 //                 [--direction <id>]           deal the full sheet for the chosen direction
@@ -68,7 +69,9 @@ const ROLE_ALIAS = { features: 'features', feature: 'features', benefits: 'featu
 
 // App screens (dashboards, admin, settings) have their own library and sheet: scripts/lib/app-draw.mjs.
 const savedKind = (() => { try { return JSON.parse(readFileSync(sheetPath, 'utf8')).kind; } catch { return null; } })();
-if (opt('app') || ((opt('show') || opt('redraw')) && savedKind === 'app')) await import('./lib/app-draw.mjs');
+const asApp = Boolean(opt('app') || ((opt('show') || opt('redraw')) && savedKind === 'app'));
+if (opt('brand') && !asApp) { console.error('--brand applies to an app draw (draw.mjs --app ...). For a page whose brand already fixes its colours, pass --keep palette and --allow palette-purple to the inspector: references/colour.md §9.'); process.exit(2); }
+if (asApp) await import('./lib/app-draw.mjs');
 
 if (opt('list')) {
   const what = opt('list');

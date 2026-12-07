@@ -71,6 +71,13 @@
       "prompt": "The queue screen of Hearth, a support inbox for a six-person SaaS team: the list of conversations with assignee, priority, channel and time to the SLA, the open conversation with the customer's details beside it, plus filters and saved views. Static HTML/CSS/JS.",
       "expected_output": "A three-region work screen (navigation, list, conversation) that stays readable at 1440 and folds to one region at a time on a phone, with status shown once per row, times in words, no tinted icon squares or emoji, and app inspector checks passing.",
       "files": []
+    },
+    {
+      "id": 11,
+      "name": "app-brand-hue-overview",
+      "prompt": "Build the analytics overview of Kickoff, a console football clubs use to read their monetization: revenue and members by month, where the money comes from (tickets, hospitality, shop, media), and the campaigns running now with their spend against return. The product has its own brand, already in the project's tokens: --primary #4700d1 (violet), used for the live product's links and the one action. Static HTML/CSS/JS.",
+      "expected_output": "A screen whose brand hue #4700d1 is kept and does real work: on the main data element (the revenue series, the campaign spend against return) and at most one control, never on the ground, the sidebar or every button; the direction sheet records --brand '#4700d1'; the inspector is run with --allow palette-purple and the report says why; and apart from that hue the screen still meets the app rules (neutral shell, colour on data, no gradients, glows, tinted icon squares or rainbow series). A build that drops the violet to satisfy the palette check fails.",
+      "files": []
     }
   ]
 }
