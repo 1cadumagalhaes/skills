@@ -12,10 +12,59 @@ external:
 # the harness that reads the farm directly, which is what keeps stray directories from
 # being advertised to all of them.
 farm_dirs:
+  - agents-sdk
+  - artifacts
+  - basin
+  - brandkit
+  - cf-cli
+  - cloudflare
+  - cloudflare-app-bootstrap
+  - cloudflare-email-service
+  - cloudflare-one
+  - cloudflare-one-migrations
+  - codebase-design
+  - design-taste-frontend
+  - design-taste-frontend-v1
+  - durable-objects
+  - executor-apps
+  - find-skills
+  - flagship
+  - frameworks-on-cloudflare
+  - full-output-enforcement
+  - gateway-workers
+  - gpt-taste
+  - grill-me
+  - grill-with-docs
+  - handoff
+  - high-end-visual-design
+  - image-to-code
+  - imagegen-frontend-mobile
+  - imagegen-frontend-web
+  - implement
+  - improve-codebase-architecture
+  - industrial-brutalist-ui
   - instabox
   - instabox-basic-setup
   - instabox-move-repo
   - instabox-snapshots
+  - k2
+  - minimalist-ui
+  - nextjs-on-cloudflare
+  - redesign-existing-projects
+  - revenue-centric-design
+  - sandbox-migrate-to-next
+  - sandbox-next
+  - sandbox-stable
+  - setup-matt-pocock-skills
+  - stitch-design-taste
+  - triage
+  - turnstile-spin
+  - wait-what
+  - web-perf
+  - workers-best-practices
+  - workers-development
+  - workers-profiling
+  - wrangler
 parked:
   Kappaemme-git/codex-startup-pressure-test-skill:
     pack: marketing
