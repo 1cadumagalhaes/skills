@@ -5,7 +5,7 @@
 # basename), so frontend/build/SKILL.md is linked as `frontend-build`.
 #
 # Sources:
-# - clusters: base/ engineering/ frontend/ motion/ process/ (any <cluster>/<dir>/SKILL.md)
+# - clusters: base/ engineering/ frontend/ marketing/ motion/ process/ (any <cluster>/<dir>/SKILL.md)
 # - external: paths listed under `external:` in skills.lock.yaml
 # - parked/<pack> via --pack <name> (repeatable; --pack all)
 #
@@ -20,6 +20,7 @@
 #   --without <name>   keep <name> off the farm and mirrors (repeatable; ablation)
 #   --pack <name>      mount parked pack(s) (repeatable; `--pack all`)
 #   --list-packs       list parked packs with SKILL.md counts
+#   --farm-only        reconcile only the farm; leave the harness mirrors alone
 #
 # Usage:
 #   scripts/link.sh [--dry-run] [--check] [--without <name>]... [--pack <name>]... [--list-packs]
@@ -44,11 +45,12 @@ except ImportError:
 repo, farm, home, *argv = sys.argv[1:]
 farm = os.path.abspath(os.path.expanduser(farm))
 
-USAGE = "usage: scripts/link.sh [--dry-run] [--check] [--without <name>]... [--pack <name>]... [--list-packs]"
+USAGE = "usage: scripts/link.sh [--dry-run] [--check] [--without <name>]... [--pack <name>]... [--list-packs] [--farm-only]"
 
 dry = False
 check = False
 list_packs = False
+farm_only = False
 without: list[str] = []
 requested_packs: list[str] = []
 
@@ -64,6 +66,9 @@ while i < len(argv):
         i += 1
     elif arg == "--list-packs":
         list_packs = True
+        i += 1
+    elif arg == "--farm-only":
+        farm_only = True
         i += 1
     elif arg in ("--without", "--pack"):
         if i + 1 >= len(argv):
@@ -130,7 +135,7 @@ def add(name: str, skill_dir: str) -> None:
     wanted[name] = skill_dir
 
 # Cluster skills, ordered by the canonical cluster list first.
-CLUSTERS = ("base", "engineering", "frontend", "motion", "process")
+CLUSTERS = ("base", "engineering", "frontend", "marketing", "motion", "process")
 cluster_dirs: dict[str, list[str]] = {}
 for entry in sorted(os.listdir(repo)):
     path = os.path.join(repo, entry)
@@ -189,6 +194,16 @@ def link_target(link_path: str) -> tuple[str, str]:
     resolved = raw if os.path.isabs(raw) else os.path.join(os.path.dirname(link_path), raw)
     return raw, os.path.normpath(resolved)
 
+def rel(src: str, target_dir: str) -> str:
+    """Link relativo ao diretório REAL: /home/cadu no desktop, /Users/... no mac.
+
+    Absoluto quebra em todo host cujo home muda. Relativo tem que ser calculado
+    a partir do diretório real, porque ~/.agents pode ser symlink para o dotfiles
+    e o kernel resolve o alvo relativo dentro do diretório de verdade.
+    """
+    return os.path.relpath(src, os.path.realpath(target_dir))
+
+
 def reconcile(target_dir: str, desired: dict[str, str], label: str) -> dict[str, int]:
     counts = {"linked": 0, "removed": 0, "excluded": 0, "drift": 0}
     if not dry:
@@ -201,17 +216,18 @@ def reconcile(target_dir: str, desired: dict[str, str], label: str) -> dict[str,
             continue  # real directory/file: never touched
         raw, resolved = link_target(link_path)
         if entry in desired:
-            if os.path.realpath(link_path) == os.path.realpath(desired[entry]):
+            want_text = rel(desired[entry], target_dir)
+            if os.path.realpath(link_path) == os.path.realpath(desired[entry]) and raw == want_text:
                 continue
             if check:
-                print(f"[{label}] drift: {entry} -> {resolved}, want {desired[entry]}")
+                print(f"[{label}] drift: {entry} -> {raw}, want {want_text}")
                 counts["drift"] += 1
             elif dry:
-                print(f"[{label}] would relink {entry} -> {desired[entry]}")
+                print(f"[{label}] would relink {entry} -> {want_text}")
                 counts["linked"] += 1
             else:
                 os.unlink(link_path)
-                os.symlink(desired[entry], link_path)
+                os.symlink(rel(desired[entry], target_dir), link_path)
                 counts["linked"] += 1
             continue
         if entry in excluded_set:
@@ -251,7 +267,7 @@ def reconcile(target_dir: str, desired: dict[str, str], label: str) -> dict[str,
             print(f"[{label}] would link   {name} -> {src}")
             counts["linked"] += 1
         else:
-            os.symlink(src, link_path)
+            os.symlink(rel(src, target_dir), link_path)
             counts["linked"] += 1
 
     return counts
@@ -305,7 +321,7 @@ MIRRORS = (
 )
 
 drift = farm_counts["drift"]
-for label, mirror_dir in MIRRORS:
+for label, mirror_dir in (() if farm_only else MIRRORS):
     counts = reconcile(mirror_dir, mirror_desired, label)
     report(label, mirror_dir, counts)
     drift += counts["drift"]
