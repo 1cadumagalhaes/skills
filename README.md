@@ -15,13 +15,14 @@ hand).
 | `base/` | repo defaults plus Cadu's writing voice: reading order, scope, verification bar, commits |
 | `engineering/` | backend, data, infra, security, python, debugging, audits |
 | `frontend/` | component build, browser verification, dashboards, taste, platform docs |
+| `marketing/` | discovery work: search, answer and generative engines, agent-readable delivery |
 | `motion/` | animation build, sequencing, review, performance |
 | `process/` | planning, delegation, writing for agents, PRs, prototypes, retros |
 
 ## Layout
 
 ```
-base/ engineering/ frontend/ motion/ process/   one SKILL.md per <cluster>/<domain>/
+base/ engineering/ frontend/ marketing/ motion/ process/   one SKILL.md per <cluster>/<domain>/
 parked/         off-farm packs, mounted on demand
 licenses/       verbatim upstream license texts
 evals/          prompt batteries, one per evaluated root
@@ -76,9 +77,9 @@ bash scripts/eval.sh <port> --run --arms  # ablation, with and without the skill
 
 - Directory is `<cluster>/<domain>/`. The skill name lives in frontmatter `name`,
   and that name is what `scripts/link.sh` links, never the directory basename.
-- `frontend/` and `motion/` carry the cluster prefix: `frontend/build` is
-  `frontend-build`, `motion/build` is `motion-build`. `base/`, `engineering/` and
-  `process/` use the bare domain: `engineering/backend` is `backend`. The
+- `frontend/`, `marketing/` and `motion/` carry the cluster prefix: `frontend/build`
+  is `frontend-build`, `marketing/seo` is `marketing-seo`. `base/`, `engineering/`
+  and `process/` use the bare domain: `engineering/backend` is `backend`. The
   directory never repeats the domain.
 - `tier: root` is an entry point and may be model-invocable. `tier: leaf` is
   manual only and always carries `disable-model-invocation: true`.

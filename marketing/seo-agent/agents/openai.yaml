@@ -1,0 +1,4 @@
+interface:
+  display_name: "SEO Agent"
+policy:
+  allow_implicit_invocation: false

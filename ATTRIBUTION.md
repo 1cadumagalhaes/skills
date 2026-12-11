@@ -105,6 +105,31 @@ https://github.com/davila7/claude-code-templates, commit `30f72e1815455e0df7618e
 - attributed corpus: `frontend/verify/scripts/check_ui.mjs` and `frontend/verify/scripts/page-audit.mjs`, copied unmodified; `frontend/build/references/states.md` and `frontend/rules/references/platform-polish.md` (adapted).
 - The license text, the credit line and the downstream notices this skill carries (Vercel Labs `web-interface-guidelines` and `agent-skills`, Addy Osmani `web-quality-skills`) stay at `frontend/verify/references/NOTICE.md`, referenced from `frontend/verify/SKILL.md`.
 
+## AgriciDaniel/claude-seo
+
+MIT, Copyright (c) 2026 agricidaniel
+https://github.com/AgriciDaniel/claude-seo, commit `6be93f45064f`
+
+- rewritten: the `marketing/` cluster. `marketing/seo` takes the orchestration,
+  scoring-discipline and Search Console material; `marketing/seo-technical`,
+  `marketing/seo-content`, `marketing/seo-answer`, `marketing/seo-agent`,
+  `marketing/seo-offpage` and `marketing/seo-local-commerce` take their
+  respective bodies. Nothing is copied verbatim: thresholds were kept where they
+  survive verification and dropped where they were invented, and each drop is
+  argued in `docs/seo-aeo-geo-references.md`.
+- The upstream pack stays local in `parked/seo/`, one `LICENSE` per skill.
+
+## zubair-trabzada/geo-seo-claude
+
+MIT, Copyright (c) 2026 Zubair Trabzada
+https://github.com/zubair-trabzada/geo-seo-claude, commit `989cae01e8eb`
+
+- rewritten: `marketing/seo-answer` (from `geo-citability`, `geo-audit`,
+  `geo-platform-optimizer`) and `marketing/seo-agent` (from `geo-llmstxt`,
+  `geo-crawlers`).
+- The invented 0-100 rubrics were not carried over; the citation methods kept are
+  the ones with a published effect size.
+
 ## Parked packs
 
 `parked/` holds off-farm packs, and their attribution stays with them: the

@@ -1,0 +1,4 @@
+interface:
+  display_name: "SEO Technical"
+policy:
+  allow_implicit_invocation: false

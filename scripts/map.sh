@@ -46,7 +46,7 @@ except ImportError:
 
 repo, find_term = sys.argv[1], sys.argv[2]
 
-CLUSTERS = ("base", "engineering", "frontend", "motion", "process")
+CLUSTERS = ("base", "engineering", "frontend", "marketing", "motion", "process")
 MAX_INDEX = 2800
 REF_RE = re.compile(r"~/\.agents/skills/([A-Za-z0-9._-]+)/")
 DESC_CAP = 118

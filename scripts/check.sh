@@ -64,7 +64,7 @@ except FileNotFoundError:
     lock = {}
 audit = sys.argv[6] == "1"
 
-CLUSTERS = ("base", "engineering", "frontend", "motion", "process")
+CLUSTERS = ("base", "engineering", "frontend", "marketing", "motion", "process")
 FORBIDDEN = (
     "workflow", "craft", "contract", "spec", "expert",
     "sections", "optimizer", "misc", "checklist",

@@ -1,0 +1,4 @@
+interface:
+  display_name: "SEO Answer"
+policy:
+  allow_implicit_invocation: false

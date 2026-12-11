@@ -1,0 +1,4 @@
+interface:
+  display_name: "SEO Offpage"
+policy:
+  allow_implicit_invocation: false
